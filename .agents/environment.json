@@ -1,0 +1,9 @@
+{
+  "install": "sed -i '/case \\$- in/,/esac/d' ~/.bashrc 2>/dev/null || true; if [ \"$(node -p 'process.versions.node.split(\".\")[0]')\" -ge 17 ]; then touch ~/.bashrc && (grep -qxF 'export NODE_OPTIONS=--openssl-legacy-provider' ~/.bashrc || echo 'export NODE_OPTIONS=--openssl-legacy-provider' >> ~/.bashrc); fi; yarn install --frozen-lockfile --non-interactive",
+  "terminals": [
+    {
+      "name": "Dev Server",
+      "command": "if [ \"$(node -p 'process.versions.node.split(\".\")[0]')\" -ge 17 ]; then export NODE_OPTIONS=--openssl-legacy-provider; fi; yarn start"
+    }
+  ]
+}
